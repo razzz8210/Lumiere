@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import heroImage from '@/assets/hero-dish.jpg';
 
 const MenuPage = () => {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -133,9 +134,9 @@ const MenuPage = () => {
     >
       {/* Food Image/Video Background */}
       <div className="absolute inset-0 w-full h-full z-0">
-        {/* Use image background with relative path for Vite/React */}
+        {/* Use imported image for proper production build */}
         <img
-          src="/src/assets/hero-dish.jpg"
+          src={heroImage}
           alt="Food Background"
           className="w-full h-full object-cover scale-110 animate-food-zoom"
           style={{ filter: 'brightness(0.6) blur(2px)' }}
